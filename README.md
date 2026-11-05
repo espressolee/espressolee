@@ -19,11 +19,15 @@ of the eventual fix.
   into `main` on 2026-10-20; the 3.15 backport
   ([`#159952`](https://github.com/python/cpython/pull/159952)) is merged and the
   3.14 backport ([`#159954`](https://github.com/python/cpython/pull/159954)) is
-  still open. Others had listed the problem before I reproduced it.
+  also merged. Others had listed the problem before I reproduced it.
 - [`zope.interface#380`](https://github.com/zopefoundation/zope.interface/issues/380)
   → [`zope.interface#382`](https://github.com/zopefoundation/zope.interface/pull/382)
   — contributed C cache-lifetime fixes and regression tests, revised with
   maintainers during review and merged on 2026-09-23.
+- [`pybind11#6177`](https://github.com/pybind/pybind11/pull/6177) — removed an
+  internals-lock acquisition from bound-call dispatch on free-threaded builds,
+  with a regression test that checks whether dispatch can proceed while that
+  lock is held; merged on 2026-10-23.
 - [`pybind11#6169`](https://github.com/pybind/pybind11/pull/6169) — added
   regression tests for syntax-error and traceback line numbers in evaluated
   Python source.
@@ -88,15 +92,15 @@ of the eventual fix.
 
 ### Open work — not counted as accepted
 
-Status in this section was rechecked on 2026-10-21.
+Status in this section was rechecked on 2026-11-05.
 
 - [`cpython#157841`](https://github.com/python/cpython/issues/157841) — reported a
-  free-threaded 3.14 crash in concurrent `functools.partial.__setstate__`; open.
-
-- [`pybind11#6177`](https://github.com/pybind/pybind11/pull/6177) — proposed
-  removing an internals-lock acquisition from bound-call dispatch on free-threaded
-  builds, with a regression test that checks whether dispatch can proceed while
-  that lock is held. Open and not merged.
+  free-threaded 3.14 crash in concurrent `functools.partial.__setstate__`.
+  Another contributor's fix,
+  [`cpython#160480`](https://github.com/python/cpython/pull/160480), is open and
+  not merged. I posted an
+  [exact-head validation review](https://github.com/python/cpython/pull/160480#pullrequestreview-5640841857)
+  comparing it with its parent; the report is not counted as a merged fix.
 - [`python-rapidjson#235`](https://github.com/python-rapidjson/python-rapidjson/pull/235)
   — my free-threaded container-walk fix; open and not merged.
 - [`tree#143`](https://github.com/google-deepmind/tree/issues/143) →
