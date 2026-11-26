@@ -119,6 +119,19 @@ Status in this section was rechecked on 2026-11-05.
 
 ### Things I made
 
+- [nocheat-action](https://github.com/espressolee/nocheat-action) (`v0.1.1`) —
+  zero-LLM GitHub Action and CLI for diff-scoped Python AST mutation,
+  test-soundness checks, concurrency probes, and `base`-pinned contracts
+  (`PASS` / `ABSTAIN` / `BLOCK` / `BASELINE_FAIL`). Checked in a read-only
+  sweep of 21 public Python repositories (`0/21` hard blocks, `8/21` `ABSTAIN`);
+  external team adoption is unmeasured.
+- [tokenblame](https://github.com/espressolee/tokenblame) (`v2.0.0`) —
+  offline, zero-dependency CLI for Claude Code, Codex, Gemini CLI, and
+  Antigravity logs: separates fresh input, cache reads, and generated output,
+  links commits via an out-of-repo hook spool (`record-hook`), checks
+  post-commit reverts and 30-day `git blame` line survival, and exports
+  `--shareable` redacted HTML. Historical sessions prior to hook setup fall
+  back to a time-window heuristic.
 - [firing-checks](https://github.com/espressolee/firing-checks) — includes negative
   controls and a `--selftest` that runs them for three of my own tools.
 - [scanner-false-negatives](https://github.com/espressolee/scanner-false-negatives)
