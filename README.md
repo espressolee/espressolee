@@ -47,6 +47,13 @@ of the eventual fix.
   passed when `uv` happened to be installed.
 - [`mutmut#546`](https://github.com/boxed/mutmut/pull/546) — added ternary-condition
   mutation for a branch the mutation engine previously never touched.
+- [`mutmut#562`](https://github.com/boxed/mutmut/pull/562) — added a regression test
+  checking that the stats collector counts only the call phase; merged on 2026-11-28.
+- [`python-rapidjson#264`](https://github.com/python-rapidjson/python-rapidjson/pull/264)
+  — rejected zero month/day values in `DM_ISO8601` handling, with regression tests;
+  merged on 2026-11-25.
+- [`python-rapidjson#265`](https://github.com/python-rapidjson/python-rapidjson/pull/265)
+  — pinned the Python 3.14 debug CI job to Ubuntu 24.04; merged on 2026-11-25.
 - [`StringZilla#338`](https://github.com/ashvardanian/StringZilla/pull/338) — stopped
   the 5.x wheels from installing a top-level `test` package into `site-packages`;
   merged on 2026-10-02.
@@ -92,7 +99,7 @@ of the eventual fix.
 
 ### Open work — not counted as accepted
 
-Status in this section was rechecked on 2026-11-05.
+Status in this section was rechecked on 2026-11-28.
 
 - [`cpython#157841`](https://github.com/python/cpython/issues/157841) — reported a
   free-threaded 3.14 crash in concurrent `functools.partial.__setstate__`.
@@ -103,12 +110,22 @@ Status in this section was rechecked on 2026-11-05.
   comparing it with its parent; the report is not counted as a merged fix.
 - [`python-rapidjson#235`](https://github.com/python-rapidjson/python-rapidjson/pull/235)
   — my free-threaded container-walk fix; open and not merged.
+- [`rotki-sqlite#6`](https://github.com/rotki/rotki-sqlite/pull/6) — ports the
+  CPython `PyList_GetItemRef()` fix to SQLite list-parameter binding
+  ([`rotki-sqlite#5`](https://github.com/rotki/rotki-sqlite/issues/5)); open and not merged.
 - [`tree#143`](https://github.com/google-deepmind/tree/issues/143) →
   [`tree#144`](https://github.com/google-deepmind/tree/pull/144) — reported and
   reproduced memory-safety faults in free-threaded dict traversal; the fix PR
   is open and was authored by another contributor.
 
 ### Closed contributions
+
+- [`cpython#162274`](https://github.com/python/cpython/pull/162274) — proposed taking a
+  strong reference to `fillvalue` up front in `itertools.zip_longest`
+  ([`gh-162273`](https://github.com/python/cpython/issues/162273)); closed on
+  2026-11-20 after the caller-boundary fix in
+  [`cpython#156384`](https://github.com/python/cpython/pull/156384) was chosen as the
+  more fundamental repair. I verified my reproducer against that fix before closing.
 
 - [`PyO3#5774`](https://github.com/PyO3/pyo3/pull/5774) — closed without merging
   after maintainer feedback. CodSpeed measured an 11.6% regression.
@@ -119,13 +136,13 @@ Status in this section was rechecked on 2026-11-05.
 
 ### Things I made
 
-- [nocheat-action](https://github.com/espressolee/nocheat-action) (`v0.1.1`) —
+- [nocheat-action](https://github.com/espressolee/nocheat-action) (`v0.1.7`) —
   zero-LLM GitHub Action and CLI for diff-scoped Python AST mutation,
   test-soundness checks, concurrency probes, and `base`-pinned contracts
-  (`PASS` / `ABSTAIN` / `BLOCK` / `BASELINE_FAIL`). Checked in a read-only
+  (`PASS` / `ABSTAIN` / `BLOCK` / `BASELINE_FAIL`). Checked at `v0.1.1` in a read-only
   sweep of 21 public Python repositories (`0/21` hard blocks, `8/21` `ABSTAIN`);
   external team adoption is unmeasured.
-- [tokenblame](https://github.com/espressolee/tokenblame) (`v2.0.0`) —
+- [tokenblame](https://github.com/espressolee/tokenblame) (`v2.2.2`) —
   offline, zero-dependency CLI for Claude Code, Codex, Gemini CLI, and
   Antigravity logs: separates fresh input, cache reads, and generated output,
   links commits via an out-of-repo hook spool (`record-hook`), checks
