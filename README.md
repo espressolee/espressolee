@@ -19,7 +19,6 @@ Working on **CPython free-threading**, **C-extension memory safety**, and **repr
 
 ### Tools
 - **[ft-safety-harness](https://github.com/espressolee/ft-safety-harness)** — Runs base, candidate, and control commands repeatedly in subprocesses and records crashes and timeouts, for testing free-threaded fixes.
-- **[nocheat-action](https://github.com/espressolee/nocheat-action)** — Deterministic PR checks for GitHub Actions and the command line, with no LLM calls: mutation testing on the diff, test soundness, and contracts read from the base branch.
 - **[tokenblame](https://github.com/espressolee/tokenblame)** — Offline CLI that estimates AI coding cost from local logs and samples how many of the added lines remain after 30, 60, and 90 days.
 
 ---
